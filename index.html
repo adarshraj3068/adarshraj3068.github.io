@@ -92,7 +92,7 @@ nav.top.solid .brand span{color:var(--maroon)}
 <nav class="top" aria-label="Sections"><div class="wrap">
   <a class="brand" href="#top">Adarsh <span>Raj</span></a>
   <div class="links">
-    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#service">Service</a><a href="#sport">Sport</a><a href="#honors">Honors</a><a href="#contact">Contact</a>
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#writing">Writing</a><a href="#internships">Internships</a><a href="#programs">Programs</a><a href="#service">Service</a><a href="#sport">Sport</a><a href="#honors">Honors</a><a href="#contact">Contact</a>
   </div>
 </div><div class="prog" aria-hidden="true"></div></nav>
 
@@ -119,6 +119,8 @@ nav.top.solid .brand span{color:var(--maroon)}
 .p2{--rot:4deg;right:0;top:0;width:44%;height:36%;--fd:-2s;z-index:2}
 .p3{--rot:-6deg;left:0;bottom:6%;width:46%;height:34%;--fd:-4s;z-index:4}
 .p4{--rot:5deg;right:2%;bottom:0;width:46%;height:33%;--fd:-1s;z-index:2}
+.p5{--rot:-7deg;left:0;top:3%;width:38%;height:27%;--fd:-3s;z-index:1}
+.p5 img{object-position:50% 0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16);margin-top:8px}
 .stat{padding:26px 18px 30px 0}
 .stat b{display:block;font:600 clamp(2.4rem,4.6vw,3.6rem)/1 var(--display);color:var(--gold)}
@@ -132,7 +134,7 @@ nav.top.solid .brand span{color:var(--maroon)}
     <div>
       <div class="kick rv">Grade 12 · Welham Boys' School, Dehradun</div>
       <h1 class="rv" style="--d:.08s">How organizations change, and <em>who gets left out</em></h1>
-      <p class="lede rv" style="--d:.16s">Raised in a business family, I became interested early in how families, firms and communities organize themselves. My <b>published research</b> examines succession in Indian family enterprises and housing affordability in the country's fast-growing <b>Tier-II cities</b>. Outside research, I have served as Vice Chair at Welham's Model UN conference, edited three school publications as Senior Editor and won five state medals in skating and roll ball.</p>
+      <p class="lede rv" style="--d:.16s">Raised in a business family, I learned early that every organization is also a question of who decides, who inherits and who is left out. My <b>published research</b> pursues that question in two settings: succession in Indian family firms, and housing affordability in the country's fast-growing <b>Tier-II cities</b>. Beyond research, I have served on the executive board of Welham's Model UN conference, edited three school publications and stood on an international podium for India.</p>
       <div class="ctas rv" style="--d:.24s">
         <a class="btn solid" href="#explore">See what I do</a>
         <a class="btn" href="https://www.linkedin.com/in/adarshraj3068" target="_blank" rel="noopener">LinkedIn</a>
@@ -144,13 +146,14 @@ nav.top.solid .brand span{color:var(--maroon)}
       <button type="button" class="pin p2" data-full="img/own-welmun-podium.jpg" data-cap="Addressing the conference from the podium, WELMUN 2026."><img src="img/own-welmun-podium.jpg" alt="Adarsh Raj speaking at a podium on the WELMUN stage, with flags and the conference banner behind him" decoding="async"><span>WELMUN 2026</span></button>
       <button type="button" class="pin p3" data-full="img/own-skating-states.jpg" data-cap="Inline hockey at the Uttarakhand state championship."><img src="img/own-skating-states.jpg" alt="Inline hockey players in blue and red shirts competing on a covered court" decoding="async"><span>State championships</span></button>
       <button type="button" class="pin p4" data-full="img/own-nairobi-park.jpg" data-cap="The exchange group at the main gate of Nairobi National Park."><img src="img/own-nairobi-park.jpg" alt="The exchange group of Welham and Brookhouse students at the main gate of Nairobi National Park" decoding="async"><span>Nairobi, 2025</span></button>
+      <button type="button" class="pin p5" data-full="img/own-garhwal-post.jpg" data-cap="Garhwal Post, Dehradun, 25 August 2025: the launch of Roshni Ki Udaan."><img src="img/own-garhwal-post.jpg" alt="Garhwal Post clipping reporting the launch of Roshni Ki Udaan by Welham Boys' School" decoding="async"><span>In the Garhwal Post</span></button>
     </div>
   </div>
   <div class="wrap base">
     <div class="stats" role="list">
       <div class="stat" role="listitem"><b data-count="2">2</b><span>Published research papers</span></div>
-      <div class="stat" role="listitem"><b data-count="3">3</b><span>Magazines as Senior Editor</span></div>
-      <div class="stat" role="listitem"><b data-count="5">5</b><span>State medals in skating and roll ball</span></div>
+      <div class="stat" role="listitem"><b data-count="3">3</b><span>Publications as Senior Editor</span></div>
+      <div class="stat" role="listitem"><b data-count="3" data-suf="rd">3rd</b><span>For India at the South Asian Karate-Do Championship</span></div>
       <div class="stat" role="listitem"><b data-count="2">2</b><span>Industry internships</span></div>
     </div>
   </div>
@@ -158,15 +161,23 @@ nav.top.solid .brand span{color:var(--maroon)}
 
 <!-- REEL -->
 <style>
-.reel{background:var(--navy);padding:0 0 34px;overflow:hidden}
-.reel-track{display:flex;gap:14px;width:max-content;animation:reel 70s linear infinite}
-.reel:hover .reel-track{animation-play-state:paused}
+.reel{position:relative;background:var(--navy);padding:0 0 34px}
+.reel-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.reel-scroll::-webkit-scrollbar{display:none}
+.reel-scroll.drag{cursor:grabbing}
+.reel-track{display:flex;gap:14px;width:max-content;padding-inline:max(18px,4vw)}
 .reel .ph{height:clamp(130px,16vw,190px);flex:none;border-radius:12px;box-shadow:none}
-.reel .ph img{width:auto;height:100%}
-@keyframes reel{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.reel{overflow-x:auto}}
+.reel .ph img{width:auto;height:100%;pointer-events:none}
+.reel-btn{position:absolute;top:calc(50% - 17px);transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font:600 1.3rem/1 var(--body);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .2s}
+.reel-btn:hover{transform:translateY(-50%) scale(1.08)}
+.reel-btn.l{left:14px}.reel-btn.r{right:14px}
+@media(max-width:600px){.reel-btn{display:none}}
 </style>
-<div class="reel" aria-label="Photo reel"><div class="reel-track" id="reel"></div></div>
+<div class="reel" aria-label="Photo highlights, scroll sideways">
+  <button type="button" class="reel-btn l" aria-label="Previous photos">‹</button>
+  <div class="reel-scroll" id="reelScroll" tabindex="0"><div class="reel-track" id="reel"></div></div>
+  <button type="button" class="reel-btn r" aria-label="Next photos">›</button>
+</div>
 
 <!-- EXPLORE -->
 <style>
@@ -178,6 +189,7 @@ nav.top.solid .brand span{color:var(--maroon)}
 .tile .t{position:absolute;left:20px;right:20px;bottom:18px}
 .tile small{display:block;font:700 .78rem var(--body);letter-spacing:.06em;color:var(--gold)}
 .tile strong{display:block;font:600 clamp(1.15rem,1.8vw,1.6rem)/1.15 var(--display);margin-top:6px}
+.tile em{display:block;font:500 .92rem/1.35 var(--body);font-style:normal;color:#dfe6f0;margin-top:6px}
 .tile .go{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);transition:background .2s,transform .2s}
 .tile:hover .go{background:var(--gold);color:var(--navy);transform:rotate(-45deg)}
 .tile.type::after{display:none}
@@ -186,15 +198,15 @@ nav.top.solid .brand span{color:var(--maroon)}
 @media(max-width:820px){.tile.type .big{font-size:2.6rem}.tile .t{left:14px;right:14px;bottom:14px}.tile strong{font-size:1.05rem}.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px;grid-template-areas:"mun mun" "mun mun" "res wri" "spo wri" "ser ser" "nai prj"}}
 </style>
 <section class="sec" id="explore"><div class="wrap">
-  <div class="head rv"><div class="kick">At a glance</div><h2>Research, debate, writing, <em>sport and service</em></h2><p>An overview of my work. Each item below is documented with a publication, a certificate or a photograph.</p></div>
+  <div class="head rv"><div class="kick">At a glance</div><h2>Research, debate, writing, <em>sport and service</em></h2><p>A short guide to the work on this page. Wherever possible, each entry links to the publication, certificate or photograph behind it.</p></div>
   <div class="bento">
-    <a class="tile rv" style="grid-area:mun" href="#leadership"><img src="img/own-welmun-dais.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Model UN</small><strong>Vice Chair at WELMUN 2026. Best Delegate at QMUN'26.</strong></span></a>
-    <a class="tile type rv" style="grid-area:res;--d:.05s" href="#research"><span class="big">2</span><span class="go" aria-hidden="true">→</span><span class="t"><small>Research</small><strong>Published papers on family business and housing</strong></span></a>
-    <a class="tile rv" style="grid-area:wri;--d:.1s" href="#writing"><img src="img/mag-politicia.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Writing</small><strong>Senior Editor of three magazines</strong></span></a>
-    <a class="tile rv" style="grid-area:spo;--d:.05s" href="#sport"><img src="yb-skating-2026.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Sport</small><strong>State inline hockey champions, plus 5 state medals</strong></span></a>
-    <a class="tile rv" style="grid-area:ser" href="#service"><img src="img/own-roshni-group.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Service</small><strong>Roshni Ki Udaan: building solar lamps with girls in Dehradun</strong></span></a>
-    <a class="tile rv" style="grid-area:nai;--d:.05s" href="#experience"><img src="img/own-brookhouse-office.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Experience</small><strong>Internships and Nairobi</strong></span></a>
-    <a class="tile type mar rv" style="grid-area:prj;--d:.1s" href="#projects"><span class="big">2</span><span class="go" aria-hidden="true">→</span><span class="t"><small>Impact projects</small><strong>Succession and housing</strong></span></a>
+    <a class="tile rv" style="grid-area:mun" href="#leadership"><img src="img/own-welmun-podium.jpg" alt="" loading="lazy" style="object-position:50% 35%"><span class="go" aria-hidden="true">→</span><span class="t"><small>Model UN</small><strong>From delegate to the executive board</strong><em>Vice Chair, WELMUN 2026 · Best Delegate, SelaQui MUN 2026</em></span></a>
+    <a class="tile type rv" style="grid-area:res;--d:.05s" href="#research"><span class="big">2</span><span class="go" aria-hidden="true">→</span><span class="t"><small>Research</small><strong>Published papers on family enterprise and urban housing</strong></span></a>
+    <a class="tile rv" style="grid-area:wri;--d:.1s" href="#writing"><img src="img/mag-politicia.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Writing</small><strong>Senior Editor of three school publications</strong></span></a>
+    <a class="tile rv" style="grid-area:spo;--d:.05s" href="#sport"><img src="yb-skating-2026.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Sport</small><strong>State champions in inline hockey</strong></span></a>
+    <a class="tile rv" style="grid-area:ser" href="#service"><img src="img/own-roshni-group.jpg" alt="" loading="lazy"><span class="go" aria-hidden="true">→</span><span class="t"><small>Service</small><strong>Roshni Ki Udaan: teaching solar technology by building lamps together</strong></span></a>
+    <a class="tile rv" style="grid-area:nai;--d:.05s" href="#internships"><img src="img/photo-nairobi.jpg" alt="" loading="lazy" style="object-position:50% 12%"><span class="go" aria-hidden="true">→</span><span class="t"><small>Experience</small><strong>Two internships and two programs beyond Welham</strong></span></a>
+    <a class="tile type mar rv" style="grid-area:prj;--d:.1s" href="#projects"><span class="big">2</span><span class="go" aria-hidden="true">→</span><span class="t"><small>Impact projects</small><strong>Research taken into the field</strong></span></a>
   </div>
 </div></section>
 
@@ -226,12 +238,12 @@ nav.top.solid .brand span{color:var(--maroon)}
 @media(max-width:860px){.papers{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="research"><div class="wrap">
-  <div class="head rv"><div class="kick">Research</div><h2>Two papers, <em>one thread</em></h2><p>Both start from questions I grew up around: how a business changes hands, and how a city changes around the people who live in it.</p></div>
+  <div class="head rv"><div class="kick">Research</div><h2>Two papers, <em>one question</em></h2><p>Both begin with questions I grew up around. One asks how a family business survives the handover between generations; the other asks why a city's prices rise, and whom that growth leaves behind.</p></div>
   <div class="papers">
     <article class="paper lead rv">
       <div class="jr">IOSR Journal of Economics and Finance · 2026</div>
       <h3>Infrastructure, Connectivity and Residential Price Dynamics in India's Tier-II Cities</h3>
-      <p>Compares housing-price growth in five Tier-II cities using 140 city-quarter observations from the National Housing Bank's RESIDEX index (2018–25). The finding: infrastructure enables price growth but does not drive it on its own. Nagpur, despite major transport and connectivity investment, missed the post-2022 price acceleration seen in the other four cities. Siliguri, the gateway to India's North-East, is a qualitative case study.</p>
+      <p>Tracks housing prices across five Tier-II cities through 140 city-quarter observations from the National Housing Bank's RESIDEX index (2018–25). The central finding runs against intuition: infrastructure enables price growth but does not, on its own, drive it. Nagpur, despite heavy investment in transport and connectivity, missed the post-2022 acceleration seen in the other four cities. Siliguri, the gateway to India's North-East, serves as a qualitative case study.</p>
       <div class="figs"><div><b>5 + 1</b><span>Cities</span></div><div><b>140</b><span>Observations</span></div><div><b>2018–25</b><span>Period</span></div></div>
       <div class="chips"><span>Jaipur</span><span>Indore</span><span>Lucknow</span><span>Coimbatore</span><span>Nagpur</span><span class="q">Siliguri, case study</span></div>
       <p class="pub">Vol. 17, Issue 3 · 2026 · pp. 120–195 · DOI 10.9790/5933-170301120195</p>
@@ -240,7 +252,7 @@ nav.top.solid .brand span{color:var(--maroon)}
     <article class="paper rv" style="--d:.1s">
       <div class="jr">IOSR Journal of Business and Management · Aug 2025</div>
       <h3>Balancing Legacy and Modernisation: A Framework for Successful Next-Generation Family Business Succession</h3>
-      <p>A structured review of family-business research published between 2000 and 2025: about 430 database results, screened down to 52 sources. From them it builds the <b>Legacy Renewal Framework</b>, a four-stage model linking family legacy, professional governance, knowledge transfer and strategic renewal.</p>
+      <p>A structured review of 25 years of family-business research: roughly 430 database results, narrowed to 52 sources. From them, the paper builds the <b>Legacy Renewal Framework</b>, a four-stage model that links family legacy, professional governance, knowledge transfer and strategic renewal.</p>
       <div class="figs"><div><b>52</b><span>Sources</span></div><div><b>25</b><span>Years covered</span></div><div><b>4</b><span>Stages</span></div></div>
       <p class="pub">Vol. 27, Issue 8 · 2025 · pp. 75–86 · DOI 10.9790/487X-2708017586</p>
       <a class="btn dark" href="https://www.iosrjournals.org/iosr-jbm/papers/Vol27-issue8/Ser-1/K2708017586.pdf" target="_blank" rel="noopener">Read the paper (PDF) ↗</a>
@@ -264,22 +276,22 @@ nav.top.solid .brand span{color:var(--maroon)}
 @media(max-width:860px){.projects{grid-template-columns:1fr}.proj{min-height:340px}}
 </style>
 <section class="sec" id="projects" style="padding-top:0;background:var(--white)"><div class="wrap">
-  <div class="head rv"><div class="kick">Impact projects</div><h2>Two questions I'm <em>working on</em></h2><p>One about the businesses families build, one about the homes families can't afford.</p></div>
+  <div class="head rv"><div class="kick">Impact projects</div><h2>From research <em>to practice</em></h2><p>Each paper raised a question that data alone could not settle. These two projects take those questions off the page and into practice.</p></div>
   <div class="projects">
     <a class="proj ptt rv" href="passing-the-torch/">
       <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M92 196l8-92 8 92z"/><path d="M84 104h32"/><path d="M100 96c-22-14-14-38 0-52 2 12 10 16 14 10 10 18 8 34-14 42z"/><path d="M100 80c-8-6-6-14 0-20 2 6 6 8 8 4 4 8 2 12-8 16z"/></svg>
       <small>Major Impact Project</small>
       <h3>Passing the Torch</h3>
       <div class="sub">Professionalizing management in family-owned businesses</div>
-      <p>A survey of the next generation of business families, combined with owner case studies, to ask how a successor can professionalize management without losing what made the business work.</p>
+      <p>A survey of the next generation of business families, paired with owner case studies, asking how a successor can professionalize management without dismantling what made the business work.</p>
       <span class="btn">Open the project →</span>
     </a>
     <a class="proj hwr rv" style="--d:.1s" href="home-within-reach/">
       <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M20 196V120l50-40 50 40v76"/><path d="M50 196v-40h40v40"/><path d="M120 196V60h56v136"/><path d="M134 76h10M156 76h10M134 98h10M156 98h10M134 120h10M156 120h10M134 142h10M156 142h10"/><path d="M4 196h192"/></svg>
       <small>Social Impact Project</small>
       <h3>Home Within Reach</h3>
-      <div class="sub">Bridging India's affordable housing gap</div>
-      <p>An applied project on how India's urban housing scheme determines which families can afford a home in Tier-II cities, and what mid-sized developers can realistically build for them.</p>
+      <div class="sub">Bridging India's affordable-housing gap</div>
+      <p>An applied study of how India's urban housing scheme determines which families can afford a home in Tier-II cities, and what mid-sized developers can realistically build for them.</p>
       <span class="btn">Open the project →</span>
     </a>
   </div>
@@ -291,55 +303,73 @@ nav.top.solid .brand span{color:var(--maroon)}
 #leadership .kick{color:var(--gold)}
 #leadership h2 em{color:var(--gold)}
 #leadership .head p{color:#C9D3E1}
-.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(48px,7vw,88px)}
-.story.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-bottom:clamp(56px,7vw,96px)}
+.story.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .story.rev .shots{order:2}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.shots .ph.wide{grid-column:1/-1;aspect-ratio:16/10}
-.shots .ph{aspect-ratio:4/3}
-.badge{display:inline-flex;align-items:center;gap:8px;font:700 .8rem var(--body);letter-spacing:.05em;color:var(--navy);background:var(--gold);padding:7px 14px;border-radius:999px}
-.story h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:16px 0 8px}
-.story .meta{color:var(--gold2);font-weight:600;margin-bottom:14px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots .ph{aspect-ratio:4/3;box-shadow:none}
+.shots .ph.wide{grid-column:1/-1;aspect-ratio:16/9}
+.shots .ph.doc{background:#fff}
+.shots .ph.doc img{object-fit:contain;padding:8px}
+.badge{display:inline-flex;align-items:center;font:700 .8rem var(--body);letter-spacing:.05em;color:var(--navy);background:var(--gold);padding:7px 14px;border-radius:999px}
+.story h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:16px 0 6px}
+.story .meta{color:var(--gold2);font-weight:600;margin-bottom:16px}
 .story p{color:#C9D3E1}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.facts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.98rem;color:#dfe6f0}
+.facts b{font:700 .78rem/1.6 var(--body);letter-spacing:.05em;color:var(--gold)}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.mini .card{padding:26px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mini .card{padding:28px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .mini .card h3{margin:10px 0 6px}
-.mini .card .meta{color:var(--gold2);font-size:.92rem;font-weight:600;margin-bottom:8px}
+.mini .card .meta{color:var(--gold2);font-size:.92rem;font-weight:600;margin-bottom:10px}
 .mini .card p{color:#C9D3E1}
 .mini .card small{font:700 .78rem var(--body);letter-spacing:.05em;color:var(--gold)}
-.clubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.clubs .ph{aspect-ratio:1.9/1}
-@media(max-width:860px){.story,.story.rev{grid-template-columns:1fr}.story.rev .shots{order:0}.mini{grid-template-columns:1fr}}
-@media(max-width:520px){.clubs{grid-template-columns:1fr}}
+.clubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.clubs .ph{aspect-ratio:1.9/1;box-shadow:none}
+@media(max-width:860px){.story,.story.rev{grid-template-columns:1fr}.story.rev .shots{order:0}.mini{grid-template-columns:1fr}.facts li{grid-template-columns:96px minmax(0,1fr)}}
+@media(max-width:860px){.clubs{grid-template-columns:1fr 1fr}.clubs .ph:first-child{grid-column:1/-1}}
+@media(max-width:520px){.clubs{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots .ph:last-child:nth-child(4){grid-column:1/-1}}
 </style>
 <section class="sec" id="leadership"><div class="wrap">
-  <div class="head rv"><div class="kick">Leadership and debate</div><h2>Debate and <em>diplomacy</em></h2><p>From delegate to the executive board of Welham's own conference.</p></div>
+  <div class="head rv"><div class="kick">Leadership and debate</div><h2>Debate and <em>diplomacy</em></h2><p>I have sat on both sides of the dais: on the executive board of Welham's own conference, and as a delegate on the inter-school circuit.</p></div>
 
   <div class="story">
     <div class="shots rv">
-      <button type="button" class="ph wide" data-full="img/own-welmun-dais.jpg" data-cap="Chairing SPECPOL (UNGA-4) as Vice Chair, WELMUN 2026."><img src="img/own-welmun-dais.jpg" alt="Adarsh Raj speaking into a microphone at the center of the SPECPOL executive board at WELMUN 2026, behind his name placard" loading="lazy" decoding="async"><span class="cap">Chairing SPECPOL (UNGA-4), WELMUN 2026</span></button>
-      <button type="button" class="ph" data-full="img/own-welmun-question.jpg" data-cap="Taking a delegate's question from the dais, WELMUN 2026."><img src="img/own-welmun-question.jpg" alt="A delegate leaning across the dais to ask the SPECPOL executive board a question at WELMUN 2026" loading="lazy" decoding="async"></button>
-      <button type="button" class="ph" data-full="img/welmun-card.jpg" data-cap="Executive board announcement, WELMUN 2026."><img src="img/welmun-card.jpg" alt="Executive-board card from WELMUN 2026 showing Adarsh Raj as Vice Chairperson" loading="lazy" decoding="async" style="object-position:50% 100%"></button>
+      <button type="button" class="ph wide" data-full="img/own-welmun-dais.jpg" data-cap="Chairing SPECPOL (UNGA-4) as Vice Chair, WELMUN 2026."><img src="img/own-welmun-dais.jpg" alt="Adarsh Raj speaking into a microphone at the center of the SPECPOL executive board at WELMUN 2026, behind his name placard" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="cap">Chairing SPECPOL (UNGA-4), WELMUN 2026</span></button>
+      <button type="button" class="ph" data-full="img/own-welmun-podium.jpg" data-cap="Addressing the conference from the podium, WELMUN 2026."><img src="img/own-welmun-podium.jpg" alt="Adarsh Raj speaking at a podium on the WELMUN stage, with flags and the conference banner behind him" loading="lazy" decoding="async"><span class="cap">At the podium</span></button>
+      <button type="button" class="ph" data-full="img/photo-welmun.jpg" data-cap="The SPECPOL executive board: Rapporteur, Vice Chair and Chairperson, WELMUN 2026."><img src="img/photo-welmun.jpg" alt="The three members of the SPECPOL executive board seated behind their name placards, with Adarsh Raj as Vice-Chairperson in the center" loading="lazy" decoding="async"><span class="cap">The executive board</span></button>
+      <button type="button" class="ph" data-full="img/own-welmun-question.jpg" data-cap="Taking a delegate's question from the dais, WELMUN 2026."><img src="img/own-welmun-question.jpg" alt="A delegate leaning across the dais to ask the SPECPOL executive board a question at WELMUN 2026" loading="lazy" decoding="async"><span class="cap">A question from the floor</span></button>
     </div>
     <div class="rv" style="--d:.1s">
       <span class="badge">Executive board</span>
       <h3>Vice Chair, SPECPOL (UNGA-4)</h3>
-      <div class="meta">WELMUN 2026 · August 2026</div>
-      <p>On the executive board of Welham's own conference, two years after attending it as a delegate. Moderated debate, ruled on points of order and evaluated delegates.</p>
+      <div class="meta">WELMUN 2026 · Welham Boys' School · August 2026</div>
+      <p>I ran committee sessions alongside the Chairperson and Rapporteur of the Special Political and Decolonization Committee: moderating debate, ruling on points of order and evaluating delegates. Two years earlier, I had sat in the same conference as a delegate.</p>
+      <ul class="facts">
+        <li><b>Committee</b><span>Special Political and Decolonization (UNGA-4)</span></li>
+        <li><b>Role</b><span>Vice Chair, executive board</span></li>
+        <li><b>Remit</b><span>Moderation, procedure and delegate evaluation</span></li>
+      </ul>
     </div>
   </div>
 
   <div class="story rev">
     <div class="shots rv">
-      <button type="button" class="ph wide" data-full="img/own-qmun-delegation.jpg" data-cap="Welham's delegation with the Overall Best Delegation trophy, QMUN 2026."><img src="img/own-qmun-delegation.jpg" alt="Welham's QMUN delegation on stage with the Overall Best Delegation trophy" loading="lazy" decoding="async"><span class="cap">Overall Best Delegation, QMUN 2026</span></button>
-      <button type="button" class="ph" data-full="img/own-qmun-award.jpg" data-cap="Receiving the Best Delegate award in DISEC, QMUN 2026."><img src="img/own-qmun-award.jpg" alt="Adarsh Raj receiving a trophy and certificate on stage at the SelaQui International School Model United Nations Conference 2026" loading="lazy" decoding="async"></button>
-      <button type="button" class="ph" data-full="img/own-qmun-outside.jpg" data-cap="With the Best Delegate trophy and certificate after the closing ceremony, QMUN 2026."><img src="img/own-qmun-outside.jpg" alt="Adarsh Raj holding his trophy and certificate beside a Welham teammate on the SelaQui campus" loading="lazy" decoding="async" style="object-position:50% 30%"></button>
+      <button type="button" class="ph wide" data-full="img/own-qmun-delegation.jpg" data-cap="Welham's delegation with the Overall Best Delegation trophy, SelaQui MUN 2026."><img src="img/own-qmun-delegation.jpg" alt="Welham's QMUN delegation on stage with the Overall Best Delegation trophy" loading="lazy" decoding="async" style="object-position:50% 35%"><span class="cap">Overall Best Delegation, SelaQui MUN 2026</span></button>
+      <button type="button" class="ph" data-full="img/own-qmun-award.jpg" data-cap="Receiving the Best Delegate award in DISEC, SelaQui MUN 2026."><img src="img/own-qmun-award.jpg" alt="Adarsh Raj receiving a trophy and certificate on stage at the SelaQui International School Model United Nations Conference 2026" loading="lazy" decoding="async" style="filter:contrast(1.12) saturate(1.05)"><span class="cap">Receiving the award</span></button>
+      <button type="button" class="ph" data-full="img/own-qmun-outside.jpg" data-cap="With the Best Delegate trophy and certificate after the closing ceremony, SelaQui MUN 2026."><img src="img/own-qmun-outside.jpg" alt="Adarsh Raj holding his trophy and certificate beside a Welham teammate on the SelaQui campus" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="cap">After the closing ceremony</span></button>
+      <button type="button" class="ph doc" data-full="qmun-best-delegate-2026.jpg" data-cap="Best Delegate certificate, DISEC, SelaQui MUN 2026."><img src="qmun-best-delegate-2026-thumb.jpg" alt="Best Delegate certificate from the SelaQui International School Model United Nations Conference 2026" loading="lazy" decoding="async"></button>
     </div>
     <div class="rv" style="--d:.1s">
       <span class="badge">Best Delegate</span>
-      <h3>DISEC, SelaQui QMUN'26</h3>
-      <div class="meta">SelaQui International School · April 2026 · Represented Canada</div>
-      <p>With the delegates of Pakistan and Russia, co-authored Draft Resolution 1.2 on nuclear risk reduction, which passed. Welham also won the Overall Best Delegation trophy.</p>
+      <h3>DISEC, SelaQui International MUN</h3>
+      <div class="meta">SelaQui International School · April 2026</div>
+      <p>Representing Canada on the Disarmament and International Security Committee, I co-authored Draft Resolution 1.2 on nuclear risk reduction with the delegates of Pakistan and Russia, and the committee passed it. I left with the committee's Best Delegate award; Welham left with the Overall Best Delegation trophy.</p>
+      <ul class="facts">
+        <li><b>Country</b><span>Canada</span></li>
+        <li><b>Resolution</b><span>Draft Resolution 1.2, nuclear risk reduction: passed</span></li>
+        <li><b>Awards</b><span>Best Delegate (DISEC) · Overall Best Delegation (Welham)</span></li>
+      </ul>
     </div>
   </div>
 
@@ -347,19 +377,20 @@ nav.top.solid .brand span{color:var(--maroon)}
     <div class="card rv">
       <small>Business pitch</small>
       <h3>Eidolon Silk Works</h3>
-      <div class="meta">Quid Pro Quo · Spectrum 2026</div>
-      <p>Pitched a venture that turns heritage properties into production sites for premium silk, built on three revenue streams, and defended it under questioning.</p>
+      <div class="meta">Quid Pro Quo · Spectrum 2026, Unison World School</div>
+      <p>Pitched Eidolon Silk Works, a venture that would convert heritage properties into production sites for premium silk, built on three revenue streams, then defended the model under questioning from the judges.</p>
     </div>
     <div class="card rv" style="--d:.1s">
-      <small>Clubs</small>
+      <small>Societies</small>
       <h3>Business Club and MUN Society</h3>
       <div class="meta">Team Lead and Organizing Committee Head</div>
-      <p>Part of two of Welham's most active societies, on the inter-school business circuit and behind WELMUN.</p>
+      <p>Represented Welham at inter-school business and Model UN competitions, and took part in the debates and events each society runs at school.</p>
     </div>
   </div>
   <div class="clubs">
-    <button type="button" class="ph rv" data-full="yb-business-club-2026.jpg" data-cap="The Business Club, Welham Boys' School, 2026."><img src="yb-business-club-2026.jpg" alt="Business Club members in school blazers, seated and standing with two teachers in front of a white colonnade" loading="lazy" decoding="async"><span class="cap">The Business Club, 2026</span></button>
-    <button type="button" class="ph rv" style="--d:.1s" data-full="yb-mun-society-2026.jpg" data-cap="The MUN Society, Welham Boys' School, 2026."><img src="yb-mun-society-2026.jpg" alt="MUN Society members in school blazers in four rows with their teacher-in-charge in front of a white colonnade" loading="lazy" decoding="async"><span class="cap">The MUN Society, 2026</span></button>
+    <button type="button" class="ph rv" data-full="img/spectrum-2026.jpg" data-cap="The main stage at Spectrum 2026, Unison World School, where I pitched Eidolon Silk Works in the Quid Pro Quo business event."><img src="img/spectrum-2026.jpg" alt="A performer with large feathered wings on a stage lit in blue, with an audience in silhouette in the foreground" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="cap">Spectrum 2026, Unison World School</span></button>
+    <button type="button" class="ph rv" style="--d:.08s" data-full="yb-business-club-2026.jpg" data-cap="The Business Club, Welham Boys' School, 2026."><img src="yb-business-club-2026.jpg" alt="Business Club members in school blazers, seated and standing with two teachers in front of a white colonnade" loading="lazy" decoding="async"><span class="cap">The Business Club, 2026</span></button>
+    <button type="button" class="ph rv" style="--d:.16s" data-full="yb-mun-society-2026.jpg" data-cap="The MUN Society, Welham Boys' School, 2026."><img src="yb-mun-society-2026.jpg" alt="MUN Society members in school blazers in four rows with their teacher-in-charge in front of a white colonnade" loading="lazy" decoding="async"><span class="cap">The MUN Society, 2026</span></button>
   </div>
 </div></section>
 
@@ -391,7 +422,7 @@ nav.top.solid .brand span{color:var(--maroon)}
 @media(max-width:520px){.mags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sec" id="writing"><div class="wrap">
-  <div class="head rv"><div class="kick">Writing and editing</div><h2>Senior Editor of <em>three magazines</em></h2><p>Sankalp (Hindi), Politicia (political and social commentary) and Freudacia (psychology). I edit and proofread submissions, recommend themes and content to each Editor-in-Chief, guide junior editors and contribute original writing.</p></div>
+  <div class="head rv"><div class="kick">Writing and editing</div><h2>Senior Editor of <em>three publications</em></h2><p>Sankalp in Hindi, Politicia on politics and society, and Freudacia on psychology. With each Editor-in-Chief, I help set the themes of every issue, edit and proofread submissions, guide junior editors and contribute writing of my own.</p></div>
   <div class="mags">
     <button class="mag rv" type="button" data-full="img/mag-politicia.jpg" data-cap="Politicia, the political and social commentary magazine of Welham Boys' School. Senior Editor, 2026–present." data-link="https://www.welhamboys.org/publication-welham-boys-school"><div class="cv"><img src="img/mag-politicia.jpg" alt="Cover of Politicia" loading="lazy"></div><b>Politicia</b><span class="role">Senior Editor · 2026–present</span><span>Political and social commentary</span></button>
     <button class="mag rv" style="--d:.05s" type="button" data-full="img/mag-freudacia.jpg" data-cap="Freudacia, the psychology magazine of Welham Boys' School. Senior Editor, 2026–present." data-link="https://www.welhamboys.org/publication-welham-boys-school"><div class="cv"><img src="img/mag-freudacia.jpg" alt="Cover of Freudacia" loading="lazy"></div><b>Freudacia</b><span class="role">Senior Editor · 2026–present</span><span>Psychology</span></button>
@@ -406,7 +437,7 @@ nav.top.solid .brand span{color:var(--maroon)}
     <div class="pull rv" style="--d:.16s">
       <div class="kick">Published in 2026</div>
       <blockquote>You can build a fence out of steel, but you can always rewrite the rulebook.</blockquote>
-      <p>From “The Rule Book of Prosperity: How Institutions Shape Nations” in Politicia, on why institutions, not geography or culture, decide which nations prosper. In Freudacia, I argued the case against the 1939 Monster Study in a two-sided debate.</p>
+      <p>From “The Rule Book of Prosperity: How Institutions Shape Nations” in Politicia, an essay built on Acemoglu and Robinson's <i>Why Nations Fail</i>: institutions, not geography or culture, decide which nations prosper. In Freudacia's Founder's issue, I made the case against the 1939 Monster Study in a two-sided debate on research ethics.</p>
     </div>
   </div>
 
@@ -416,44 +447,123 @@ nav.top.solid .brand span{color:var(--maroon)}
     <button type="button" class="ph rv" style="--d:.16s" data-full="yb-sankalp-board-2026.jpg" data-cap="Sankalp's editorial board, 2026."><img src="yb-sankalp-board-2026.jpg" alt="Sankalp editorial board in school blazers on a lawn with their teacher-in-charge, a white arched building behind" loading="lazy" decoding="async"><span class="cap">Sankalp's editorial board, 2026</span></button>
   </div>
   <div class="more">
-    <div class="rv"><b>Member, Welham News</b><p>The school's media team (2026–present): I produce videos for Founder's Day and other major school events.</p></div>
-    <div class="rv" style="--d:.08s"><b>Creative Editor, Wavelength</b><p>The school's science magazine (2025–26): developed the visual theme of each issue and designed its layouts, covers and illustrations.</p></div>
-    <div class="rv" style="--d:.16s"><b>Contributor</b><p>To The Oliphant, the school's flagship magazine, and Innoventure, its business and economics magazine.</p></div>
+    <div class="rv"><b>Welham News</b><p>Member of the school's media team since 2026. I film, edit and script videos for Founder's Day and school assemblies.</p></div>
+    <div class="rv" style="--d:.08s"><b>Creative Editor, Wavelength</b><p>For the school's science magazine in 2025–26, I shaped the visual identity of each issue and designed its layouts, covers and illustrations.</p></div>
+    <div class="rv" style="--d:.16s"><b>Contributor</b><p>Writing for The Oliphant, Welham's flagship magazine, and for Innoventure, its business and economics magazine.</p></div>
   </div>
   <p class="note">Issues are published on the school website: <a href="https://www.welhamboys.org/publication-welham-boys-school" target="_blank" rel="noopener">Welham Boys' School publications ↗</a></p>
 </div></section>
 
-<!-- EXPERIENCE -->
+<!-- INTERNSHIPS -->
 <style>
-#experience{background:var(--white)}
-.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.jobs{display:grid;gap:16px}
-.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:24px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
-.job .dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--gold);font:600 1.1rem var(--display)}
-.job.pgm .dot{background:var(--maroon);color:#fff}
-.job h3{font-size:1.18rem}
-.job .meta{font-size:.92rem;font-weight:600;color:var(--maroon);margin:4px 0 8px}
-.job p{color:var(--muted);font-size:1rem}
-.nairobi{position:sticky;top:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.nairobi .ph.big{grid-column:1/-1;aspect-ratio:16/10}
-.nairobi .ph{aspect-ratio:4/5}
-.nairobi .lab{grid-column:1/-1;font:600 1.05rem var(--display)}
-@media(max-width:900px){.exp{grid-template-columns:1fr}.nairobi{position:static}}
+#internships{background:var(--white)}
+.interns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.intern{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.intern .top{padding:clamp(24px,3vw,34px);background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.intern .top svg{position:absolute;right:-6px;bottom:-14px;width:150px;height:auto;opacity:.14;z-index:-1}
+.intern small{font:700 .78rem var(--body);letter-spacing:.05em;color:var(--gold)}
+.intern h3{font-size:clamp(1.35rem,2.2vw,1.7rem);margin:8px 0 4px;color:#fff}
+.intern .org{font:500 1.08rem/1.3 var(--display);font-style:italic;color:var(--gold2)}
+.intern .when{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.intern .when span{font:600 .8rem var(--body);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.intern .body{padding:clamp(22px,3vw,32px);display:grid;gap:16px;flex:1}
+.intern .body>p{color:var(--muted)}
+.intern ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--ink)}
+.intern ul li::marker{color:var(--maroon)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{font:600 .8rem var(--body);padding:6px 12px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--ink)}
+.cert{all:unset;box-sizing:border-box;cursor:zoom-in;display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:var(--white);border:1px solid var(--line);margin-top:auto;transition:box-shadow .2s}
+.cert:hover{box-shadow:var(--shadow)}
+.cert img{width:76px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.cert b{display:block;font:600 .98rem var(--display)}
+.cert span{font-size:.85rem;color:var(--muted)}
+.link{font-size:.95rem;color:var(--muted);border-left:3px solid var(--maroon);padding-left:12px}
+@media(max-width:900px){.interns{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="experience"><div class="wrap">
-  <div class="head rv"><div class="kick">Experience</div><h2>Work, programs and <em>a term abroad</em></h2></div>
-  <div class="exp">
-    <div class="jobs">
-      <article class="job rv"><div class="dot" aria-hidden="true">₹</div><div><h3>Business Operations Intern</h3><div class="meta">NS Jewellers Siliguri LLP · May–Jun 2026</div><p>Analyzed inventory movement to flag fast- and slow-moving lines, digitized the product catalog and drafted customer-segmentation notes from the sales floor.</p></div></article>
-      <article class="job rv"><div class="dot" aria-hidden="true">⌂</div><div><h3>Sales and Business Development Intern</h3><div class="meta">Neev Lifestyle LLP (NS Group) · Siliguri · May–Jul 2025</div><p>Benchmarked residential projects across Siliguri on location, pricing, amenities and target buyers, and wrote up the findings. Joined site visits and worked with the sales team on apartment configurations and pricing.</p></div></article>
-      <article class="job pgm rv"><div class="dot" aria-hidden="true">A</div><div><h3>Ashoka University Young Scholars Programme</h3><div class="meta">Sonipat · 1–5 June 2026</div><p>Completed the Entrepreneurship, Business and Leadership Essentials stream, learning with Ashoka faculty and students from across India.</p></div></article>
-      <article class="job pgm rv"><div class="dot" aria-hidden="true">✈</div><div><h3>Round Square Exchange, Brookhouse School</h3><div class="meta">Nairobi, Kenya · Nov 2025 · 14 days</div><p>One of four Welham students selected. Attended Psychology, Sociology and Economics classes in Brookhouse's British IGCSE/A-Level curriculum: fewer subjects, more depth, more discussion.</p></div></article>
+<section class="sec" id="internships"><div class="wrap">
+  <div class="head rv"><div class="kick">Internships</div><h2>Two summers inside <em>working businesses</em></h2><p>Both in Siliguri, a fast-growing gateway city to India's North-East: one in residential real estate, one in retail jewelry. Each put a question from the classroom in front of real customers, prices and stock.</p></div>
+  <div class="interns">
+    <article class="intern rv">
+      <div class="top">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M20 38h60l-30 46z"/><path d="M20 38l14-18h32l14 18"/><path d="M34 20l16 18 16-18M50 38v46"/></svg>
+        <small>2026 · Six weeks</small>
+        <h3>Business Operations Intern</h3>
+        <div class="org">NS Jewellers Siliguri LLP</div>
+        <div class="when"><span>Siliguri</span><span>May–June 2026</span></div>
+      </div>
+      <div class="body">
+        <p>Retail jewelry turns on stock: what sells, what sits and who is buying. I worked across all three.</p>
+        <ul>
+          <li>Analyzed inventory movement to separate fast-moving product lines from slow-moving ones.</li>
+          <li>Digitized the product catalog.</li>
+          <li>Drafted customer-segmentation notes from observation on the sales floor.</li>
+        </ul>
+        <div class="skills"><span>Inventory analysis</span><span>Catalog digitization</span><span>Customer segmentation</span></div>
+        <button type="button" class="cert" data-full="ns-jewellers-2026.jpg" data-cap="Certificate of Internship, Business Operations Intern. NS Jewellers Siliguri LLP · May–Jun 2026."><img src="ns-jewellers-2026-thumb.jpg" alt="" loading="lazy"><div><b>Certificate of Internship</b><span>Signed by the company's Director · View</span></div></button>
+      </div>
+    </article>
+    <article class="intern rv" style="--d:.1s">
+      <div class="top">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M10 92V50l30-22 30 22v42"/><path d="M30 92V70h20v22"/><path d="M70 92V34h22v58"/><path d="M4 92h92"/></svg>
+        <small>2025 · Eight weeks</small>
+        <h3>Sales and Business Development Intern</h3>
+        <div class="org">Neev Lifestyle LLP (NS Group)</div>
+        <div class="when"><span>Siliguri</span><span>May–July 2025</span></div>
+      </div>
+      <div class="body">
+        <p>A residential developer selling apartments in a market that is changing quickly. My job was to understand the competition.</p>
+        <ul>
+          <li>Benchmarked residential projects across Siliguri on location, pricing, amenities and target buyers, and wrote up the findings.</li>
+          <li>Joined the sales team on site visits and in its work on apartment configurations and pricing.</li>
+        </ul>
+        <div class="skills"><span>Market benchmarking</span><span>Pricing</span><span>Site visits</span></div>
+        <p class="link">Siliguri later became the qualitative case study in my Tier-II housing paper.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- PROGRAMS -->
+<style>
+.progs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prog-card{padding:clamp(24px,3vw,34px);border-radius:22px;background:var(--white);border:1px solid var(--line);display:grid;gap:14px}
+.prog-card+.prog-card{margin-top:20px}
+.prog-card small{font:700 .78rem var(--body);letter-spacing:.05em;color:var(--maroon)}
+.prog-card h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+.prog-card .meta{font-weight:600;color:var(--muted);font-size:.95rem}
+.prog-card p{color:var(--muted)}
+.prog-card .cert{margin-top:4px}
+.nairobi{position:sticky;top:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nairobi .ph{aspect-ratio:4/5;box-shadow:none}
+.nairobi .ph.big{grid-column:1/-1;aspect-ratio:16/10}
+.nairobi .lab{grid-column:1/-1;font:600 1.05rem var(--display)}
+@media(max-width:900px){.progs{grid-template-columns:1fr}.nairobi{position:static}}
+</style>
+<section class="sec" id="programs"><div class="wrap">
+  <div class="head rv"><div class="kick">Programs</div><h2>Learning beyond <em>Welham</em></h2><p>Two programs that took me out of my own classroom: one on a university campus in Sonipat, the other at a school in Nairobi.</p></div>
+  <div class="progs">
+    <div>
+      <article class="prog-card rv">
+        <small>Round Square exchange · 14 days</small>
+        <h3>Brookhouse School, Nairobi</h3>
+        <div class="meta">Nairobi, Kenya · November 2025</div>
+        <p>One of four Welham students selected for a fortnight at Brookhouse School. I attended Psychology, Sociology and Economics classes in its British IGCSE and A-Level curriculum, a system built on fewer subjects, studied in greater depth and taught through discussion rather than lecture.</p>
+        <p>It was a sharp contrast with my own CBSE curriculum, which covers more subjects in less depth. Beyond the classroom, we visited Nairobi National Park and met the Head of Brookhouse.</p>
+      </article>
+      <article class="prog-card rv">
+        <small>Young Scholars Programme · 5 days</small>
+        <h3>Ashoka University</h3>
+        <div class="meta">Sonipat · 1–5 June 2026</div>
+        <p>Completed the Entrepreneurship, Business and Leadership Essentials stream, working through the fundamentals of building and leading a venture with Ashoka faculty and with students from across India.</p>
+        <button type="button" class="cert" data-full="ashoka-2026.jpg" data-cap="Certificate of Completion. Ashoka University Young Scholars Programme · June 2026."><img src="ashoka-2026-thumb.jpg" alt="" loading="lazy"><div><b>Certificate of Completion</b><span>Ashoka University · View</span></div></button>
+      </article>
     </div>
     <div class="nairobi rv" style="--d:.1s">
       <div class="lab">Nairobi, November 2025</div>
       <button type="button" class="ph big" data-full="img/own-nairobi-park.jpg" data-cap="The exchange group at the main gate of Nairobi National Park."><img src="img/own-nairobi-park.jpg" alt="The exchange group of Welham and Brookhouse students at the main gate of Nairobi National Park" loading="lazy" decoding="async"><span class="cap">At the gate of Nairobi National Park</span></button>
+      <button type="button" class="ph" data-full="img/photo-nairobi.jpg" data-cap="The Welham delegation at Brookhouse School, Nairobi, 2025."><img src="img/photo-nairobi.jpg" alt="Four Welham students in blazers and a Brookhouse host standing in front of the Brookhouse School crest" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="cap">The Welham delegation</span></button>
       <button type="button" class="ph" data-full="img/own-brookhouse-office.jpg" data-cap="Meeting the Head of Brookhouse School with the Welham delegation, Nairobi."><img src="img/own-brookhouse-office.jpg" alt="Four Welham students in school blazers standing behind the head of Brookhouse School at his desk" loading="lazy" decoding="async"><span class="cap">With the Head of Brookhouse</span></button>
-      <button type="button" class="ph" data-full="img/own-brookhouse-walk.jpg" data-cap="Between classes on the Brookhouse campus."><img src="img/own-brookhouse-walk.jpg" alt="Two Welham students in blazers walking along a paved path at Brookhouse School" loading="lazy" decoding="async"><span class="cap">Between classes</span></button>
+      <button type="button" class="ph big" data-full="img/own-brookhouse-walk.jpg" data-cap="Between classes on the Brookhouse campus."><img src="img/own-brookhouse-walk.jpg" alt="Two Welham students in blazers walking along a paved path at Brookhouse School" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="cap">Between classes</span></button>
     </div>
   </div>
 </div></section>
@@ -485,12 +595,12 @@ nav.top.solid .brand span{color:var(--maroon)}
 <section class="sec" id="service"><div class="wrap">
   <div class="banner rv">
     <img src="img/own-roshni-group.jpg" alt="Girls holding the solar lamps they built, with Welham students standing behind them" loading="lazy">
-    <div class="in"><div class="kick">Service</div><h2>Roshni Ki <em>Udaan</em></h2><p>A Welham service project, run with Aasraa Trust and supported by the Bindi Foundation, that introduces underserved communities to solar technology by building solar lamps with them.</p></div>
+    <div class="in"><div class="kick">Service</div><h2>Roshni Ki <em>Udaan</em></h2><p>A Welham service project, run with Aasraa Trust and supported by the Bindi Foundation, that introduces underserved communities to solar technology by building working lamps with them, one component at a time.</p></div>
   </div>
   <div class="timeline">
-    <div class="step rv"><div class="when">Aug 2025</div><h3>GGIC Shelter Home, Rajpur Road</h3><p>The launch session: we built solar-powered lamps with girls supported by Aasraa Trust, and the <i>Garhwal Post</i> reported on it. I kept going back.</p></div>
-    <div class="step rv" style="--d:.08s"><div class="when">Feb 2026</div><h3>Prem Dham old age home</h3><p>Built Bindi Torches with the residents and gave them the finished lights. From Grade 11, a group of us visited most Sundays, simply to talk.</p></div>
-    <div class="step rv" style="--d:.16s"><div class="when">Mar 2026</div><h3>Bajaj Institute of Learning</h3><p>Back at GGIC to build torches with learners from the Bajaj Institute of Learning, many of whom communicate in sign language. Every step had to be explained without speaking. They taught me to spell my name in sign language.</p></div>
+    <div class="step rv"><div class="when">Aug 2025</div><h3>GGIC Shelter Home, Rajpur Road</h3><p>The launch session. We assembled solar-powered lamps with girls supported by Aasraa Trust, and the <i>Garhwal Post</i> covered the day. I kept going back.</p></div>
+    <div class="step rv" style="--d:.08s"><div class="when">Feb 2026</div><h3>Prem Dham old age home</h3><p>We built Bindi torches with the residents and left the finished lights with them. From Grade 11, a group of us visited most Sundays, simply to talk.</p></div>
+    <div class="step rv" style="--d:.16s"><div class="when">Mar 2026</div><h3>Bajaj Institute of Learning</h3><p>Back at GGIC with learners from the Bajaj Institute of Learning, many of whom communicate in sign language. Every step had to be shown rather than explained. Before we left, they taught me to spell my name in sign language.</p></div>
   </div>
   <div class="svc">
     <button type="button" class="ph rv" data-full="img/own-roshni-first.jpg" data-cap="My first session: helping a student assemble her solar lamp."><img src="img/own-roshni-first.jpg" alt="Adarsh Raj watching a girl assemble a small solar lamp at a table of tools and parts" loading="lazy" decoding="async"><span class="cap">My first session</span></button>
@@ -512,6 +622,7 @@ nav.top.solid .brand span{color:var(--maroon)}
 #sport{background:var(--navy);color:#fff}
 #sport .kick{color:var(--gold)}
 #sport h2 em{color:var(--gold)}
+#sport .head p{color:#C9D3E1}
 .teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .team{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column}
 .team .ph{border-radius:0;aspect-ratio:16/10;box-shadow:none}
@@ -519,7 +630,6 @@ nav.top.solid .brand span{color:var(--maroon)}
 .team small{font:700 .78rem var(--body);letter-spacing:.05em;color:var(--gold)}
 .team h3{margin:6px 0 8px}
 .team p{color:#C9D3E1;font-size:1rem}
-.team .ball{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(150deg,#8E1B2C,#5a0f1b)}
 .medals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,56px)}
 .medal{padding:22px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center}
 .medal .disc{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:700 1rem var(--body);color:var(--navy);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
@@ -528,18 +638,19 @@ nav.top.solid .brand span{color:var(--maroon)}
 .disc.b{background:linear-gradient(145deg,#E8B48A,#A86A3D)}
 .medal b{display:block;font:600 1.02rem/1.25 var(--display)}
 .medal span{display:block;font-size:.85rem;color:#9fb0c6;margin-top:6px;line-height:1.35}
-.action{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-top:18px}
-.action .ph{aspect-ratio:4/3;box-shadow:none}
+.action{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:14px;margin-top:18px}
+.action .ph{grid-column:span 2;box-shadow:none}
+.action .ph.w4{grid-column:span 4}
 .sky{margin-top:24px;color:#9fb0c6}
 .sub3{font:600 1.25rem var(--display);margin-top:clamp(36px,5vw,56px)}
-@media(max-width:900px){.teams{grid-template-columns:1fr}.medals{grid-template-columns:repeat(2,minmax(0,1fr))}.action{grid-template-columns:1fr 1fr}.action .ph:last-child{grid-column:1/-1}}
+@media(max-width:900px){.teams{grid-template-columns:1fr}.medals{grid-template-columns:repeat(2,minmax(0,1fr))}.medal:last-child{grid-column:1/-1}.action{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.action .ph,.action .ph.w4{grid-column:span 1}.action .ph:nth-child(3){grid-column:1/-1}}
 </style>
 <section class="sec" id="sport"><div class="wrap">
-  <div class="head rv"><div class="kick">Sport</div><h2>Varsity, and <em>on the podium</em></h2><p>Three Welham teams, a state title in inline hockey, and five state medals in skating and roll ball.</p></div>
+  <div class="head rv"><div class="kick">Sport</div><h2>Varsity, and <em>on the podium</em></h2><p>Three Welham teams, a state title in inline hockey, and state medals in skating and roll ball.</p></div>
   <div class="teams">
-    <article class="team rv"><button type="button" class="ph" data-full="yb-skating-2026.jpg" data-cap="Welham's skating team, 2026, with the trophy for winning the Uttarakhand state inline hockey championship."><img src="yb-skating-2026.jpg" alt="The Welham skating team in white shirts with their coach, the Uttarakhand inline hockey championship trophy and roll ball sticks laid out in front" loading="lazy" decoding="async"><span class="cap">Uttarakhand inline hockey champions</span></button><div class="tx"><small>Grades 10–12</small><h3>Varsity Skating Team</h3><p>Won the Uttarakhand state inline hockey championship as a team. We also compete in roller hockey, roll ball and speed at district and state level. Junior team from Grade 8.</p></div></article>
-    <article class="team rv" style="--d:.08s"><button type="button" class="ph" data-full="yb-swimming-2026.jpg" data-cap="Welham's swimming team, 2026."><img src="yb-swimming-2026.jpg" alt="The Welham swimming team in black school hoodies with their coaches beside the pool, a trophy in front" loading="lazy" decoding="async"></button><div class="tx"><small>Grade 12</small><h3>IPSC Swimming Team</h3><p>Competed at the All India IPSC Swimming Championship.</p></div></article>
-    <article class="team rv" style="--d:.16s"><div class="ball" aria-hidden="true"><svg width="88" height="88" viewBox="0 0 100 100" fill="none" stroke="#F6E3B8" stroke-width="3"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6v88M19 19c16 14 16 48 0 62M81 19c-16 14-16 48 0 62"/></svg></div><div class="tx"><small>Grades 9–10</small><h3>Varsity Basketball Team</h3><p>All India Golden Jubilee Tournament (2023, 2024), Afzal Khan Memorial, IPSC and the Mayo College U-19 tournament.</p></div></article>
+    <article class="team rv"><button type="button" class="ph" data-full="yb-skating-2026.jpg" data-cap="Welham's skating team, 2026, with the trophy for winning the Uttarakhand state inline hockey championship."><img src="yb-skating-2026.jpg" alt="The Welham skating team in white shirts with their coach, the Uttarakhand inline hockey championship trophy and roll ball sticks laid out in front" loading="lazy" decoding="async"><span class="cap">Uttarakhand inline hockey champions</span></button><div class="tx"><small>Grades 10–12</small><h3>Varsity Skating Team</h3><p>Uttarakhand state champions in inline hockey. The team also competes in roller hockey, roll ball and speed skating at district and state level; I joined the junior squad in Grade 8.</p></div></article>
+    <article class="team rv" style="--d:.08s"><button type="button" class="ph" data-full="yb-swimming-2026.jpg" data-cap="Welham's swimming team, 2026."><img src="yb-swimming-2026.jpg" alt="The Welham swimming team in black school hoodies with their coaches beside the pool, a trophy in front" loading="lazy" decoding="async"></button><div class="tx"><small>Grade 12</small><h3>IPSC Swimming Team</h3><p>Represented Welham at the All India IPSC Swimming Championship.</p></div></article>
+    <article class="team rv" style="--d:.16s"><button type="button" class="ph" data-full="img/sport-basketball-team.jpg" data-cap="Welham's basketball team with its coach."><img src="img/sport-basketball-team.jpg" alt="The Welham basketball team in white and navy kit, seated and standing with their coach in front of a stone wall" loading="lazy" decoding="async" style="object-position:50% 70%"></button><div class="tx"><small>Grades 9–10</small><h3>Varsity Basketball Team</h3><p>Competed in the All India Golden Jubilee Tournament (2023, 2024), the Afzal Khan Memorial, the IPSC championship and the Mayo College U-19 tournament.</p></div></article>
   </div>
   <div class="medals">
     <div class="medal rv"><div class="disc g" aria-label="Gold">G</div><b>Quad 300m · Open</b><span>27th Open State Roller Skating Championship · Oct 2025</span></div>
@@ -553,8 +664,10 @@ nav.top.solid .brand span{color:var(--maroon)}
     <button type="button" class="ph rv" data-full="img/own-skating-states.jpg" data-cap="Inline hockey at the Uttarakhand state championship."><img src="img/own-skating-states.jpg" alt="Inline hockey players in blue and red shirts competing on a covered court" loading="lazy" decoding="async"><span class="cap">State championship</span></button>
     <button type="button" class="ph rv" style="--d:.08s" data-full="img/own-skating-practice.jpg" data-cap="Inline hockey practice at Welham."><img src="img/own-skating-practice.jpg" alt="Welham skaters playing inline hockey on an outdoor rink beside red-roofed school buildings" loading="lazy" decoding="async"><span class="cap">Practice at Welham</span></button>
     <button type="button" class="ph rv" style="--d:.16s" data-full="img/own-swim.jpg" data-cap="Inter-House Swimming Championship at Welham."><img src="img/own-swim.jpg" alt="Swimmers racing backstroke in a pool, one in a red cap" loading="lazy" decoding="async"><span class="cap">Inter-House Swimming Championship</span></button>
+    <button type="button" class="ph w4 rv" data-full="img/sport-basketball-practice.jpg" data-cap="Basketball practice."><img src="img/sport-basketball-practice.jpg" alt="A black-and-white photograph of a basketball practice on an outdoor court ringed by trees" loading="lazy" decoding="async"><span class="cap">Basketball practice</span></button>
+    <button type="button" class="ph rv" style="--d:.08s" data-full="img/sport-practice-stadium.jpg" data-cap="Heading to practice at the stadium, with the foothills behind."><img src="img/sport-practice-stadium.jpg" alt="An athletics stadium with a red running track and green field, the Himalayan foothills behind under a blue sky" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="cap">Heading to practice</span></button>
   </div>
-  <p class="sky rv">Off the clock: a 13,000 ft tandem skydive in Thailand, June 2025.</p>
+  <p class="sky rv">Off the clock: a 13,000-foot tandem skydive over Thailand, June 2025.</p>
 </div></section>
 
 <!-- HONORS + CERTIFICATES -->
@@ -578,14 +691,15 @@ nav.top.solid .brand span{color:var(--maroon)}
 @media(max-width:520px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sec" id="honors"><div class="wrap">
-  <div class="head rv"><div class="kick">Honors</div><h2>Honors and <em>the paper trail</em></h2><p>Scanned certificates for the awards, programs and internships on this page. Select any one to see it in full.</p></div>
+  <div class="head rv"><div class="kick">Honors</div><h2>Honors and <em>the paper trail</em></h2><p>Scanned certificates for the awards, programs and internships described on this page. Select any certificate to view it in full.</p></div>
   <div class="hon">
     <div class="hlist rv">
-      <div class="hrow"><div class="yr">2026</div><div><h3>Best Delegate, DISEC, SelaQui QMUN'26</h3><p>Representing Canada, April 2026. Welham also won the Overall Best Delegation trophy.</p></div></div>
+      <div class="hrow"><div class="yr">2026</div><div><h3>Best Delegate, DISEC, SelaQui International MUN</h3><p>Representing Canada, April 2026. Welham also won the Overall Best Delegation trophy.</p></div></div>
       <div class="hrow"><div class="yr">2025</div><div><h3>Certificate of Commendable Contribution, Military History Seminar</h3><p>Commended by Welham in two editions: October 2023 and October 2025.</p></div></div>
       <div class="hrow"><div class="yr">2025</div><div><h3>Distinction Certificate and Bronze Scholar</h3><p>For academic performance in Grade 10.</p></div></div>
       <div class="hrow"><div class="yr">2025</div><div><h3>Selected for the Round Square exchange to Nairobi</h3><p>One of four students chosen from Welham.</p></div></div>
       <div class="hrow"><div class="yr">2024</div><div><h3>NCC 'A' Certificate</h3><p>29 Uttarakhand BN NCC, after the annual training camp in October 2023.</p></div></div>
+      <div class="hrow"><div class="yr">2019</div><div><h3>Third place for India, South Asian Karate-Do Championship</h3><p>Kata, ages 9–11. My first international podium.</p></div></div>
     </div>
     <div class="rv" style="--d:.1s" id="certificates">
       <div class="gallery" id="gal">
@@ -626,7 +740,7 @@ nav.top.solid .brand span{color:var(--maroon)}
 </style>
 <section class="sec" id="origin" style="padding-block:clamp(48px,6vw,80px)"><div class="wrap">
   <div class="origin rv">
-    <div><div class="kick">2017–2022 · Grades 3 to 7</div><h2>Where it started: <em>Royal Global School, Guwahati</em></h2><p>Five years of karate and math olympiads in Guwahati, before Welham.</p></div>
+    <div><div class="kick">2017–2022 · Grades 3 to 7</div><h2>Where it started: <em>Royal Global School, Guwahati</em></h2><p>Five years in Guwahati of karate tournaments and mathematics olympiads. The high point was a place on India's team at the South Asian Karate-Do Championship, and a podium finish there.</p></div>
     <div class="olist">
       <div><div class="disc b" aria-label="Bronze">3</div><div><b>Represented India, South Asian Karate-Do Championship</b><span>Third place, Kata (ages 9–11) · Jan 2019</span></div></div>
       <div><div class="disc g" aria-label="Gold">1</div><div><b>All Guwahati Karate-Do Championship</b><span>First place, Kumite (under 11) · Oct 2018</span></div></div>
@@ -636,24 +750,28 @@ nav.top.solid .brand span{color:var(--maroon)}
   </div>
 </div></section>
 
-<!-- CAMPUS -->
+<!-- LIFE AT WELHAM -->
 <style>
+#campus{background:var(--white)}
 .mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,170px);gap:12px}
-.mosaic .ph{box-shadow:none}
-.m1{grid-column:span 4;grid-row:span 2}.m2{grid-column:span 2;grid-row:span 2}.m3{grid-column:span 2;grid-row:span 2}.m4{grid-column:span 2;grid-row:span 2}.m5{grid-column:span 2;grid-row:span 2}.m6{grid-column:span 3;grid-row:span 2}.m7{grid-column:span 3;grid-row:span 2}.m8{grid-column:span 6}
-@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.mosaic .ph{grid-column:span 1;grid-row:span 1}.m1,.m8{grid-column:span 2!important}}
+.mosaic .ph{box-shadow:none;grid-column:span 2;grid-row:span 2}
+.mosaic .ph.c3{grid-column:span 3}.mosaic .ph.c4{grid-column:span 4}.mosaic .ph.c6{grid-column:span 6;grid-row:span 1}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.mosaic .ph{grid-column:span 1;grid-row:span 1}.mosaic .ph.c3,.mosaic .ph.c4,.mosaic .ph.c6,.mosaic .ph.mw{grid-column:span 2}}
 </style>
 <section class="sec" id="campus"><div class="wrap">
-  <div class="head rv"><div class="kick">Campus</div><h2>Welham, <em>Dehradun</em></h2><p>My school since Grade 8, in the Doon Valley.</p></div>
+  <div class="head rv"><div class="kick">Life at Welham</div><h2>Five years at <em>Welham</em></h2><p>Home since Grade 8: a boarding school in the Doon Valley, at the foothills of the Himalayas. The batch I joined will graduate together as the Class of 2027.</p></div>
   <div class="mosaic">
-    <button type="button" class="ph m1 rv" data-full="img/photo-welham.jpg" data-cap="Welham Boys' School, Dehradun."><img src="img/photo-welham.jpg" alt="The red-brick main building of Welham Boys' School in Dehradun, framed by trees under a blue sky" loading="lazy" decoding="async"><span class="cap">Welham Boys' School, Dehradun</span></button>
-    <button type="button" class="ph m2 rv" data-full="img/campus-gulmohar.jpg" data-cap="Gulmohar in bloom in a campus courtyard."><img src="img/campus-gulmohar.jpg" alt="A gulmohar tree with red flowers shading a courtyard with green benches, in front of a red-brick building" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m3 rv" data-full="img/campus-art.jpg" data-cap="The Welham Art School wall."><img src="img/campus-art.jpg" alt="A brick wall painted with murals and the words Welham Art School, under a clear blue sky" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m4 rv" data-full="img/campus-avenue.jpg" data-cap="A tree-lined avenue on campus."><img src="img/campus-avenue.jpg" alt="A paved avenue lined with tall trees, their trunks painted white, leading to a school building" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m5 rv" data-full="img/campus-ground.jpg" data-cap="The main building across the playing field."><img src="img/campus-ground.jpg" alt="A long red-brick school building across a grass playing field under a wide cloudy sky" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m6 rv" data-full="img/campus-dusk.jpg" data-cap="Dusk over the campus rooftops."><img src="img/campus-dusk.jpg" alt="Red rooftops and trees on campus under a cloudy evening sky" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m7 rv" data-full="img/campus-field.jpg" data-cap="Sunset over the playing fields."><img src="img/campus-field.jpg" alt="The sun setting behind tall trees at the edge of a playing field" loading="lazy" decoding="async"></button>
-    <button type="button" class="ph m8 rv" data-full="img/campus-arches.jpg" data-cap="The arches at night."><img src="img/campus-arches.jpg" alt="A black-and-white night photograph of a long building with a row of pointed arches" loading="lazy" decoding="async"></button>
+    <button type="button" class="ph c3 rv" data-full="img/life-batch-2027.jpg" data-cap="The Class of 2027, Welham Boys' School."><img src="img/life-batch-2027.jpg" alt="A black-and-white photograph, taken from above, of the Class of 2027 in school blazers looking up at the camera" loading="lazy" decoding="async"><span class="cap">The Class of 2027</span></button>
+    <button type="button" class="ph c3 rv" style="--d:.08s" data-full="img/life-founders-play.jpg" data-cap="The carnival play staged for Founder's Day."><img src="img/life-founders-play.jpg" alt="Performers on a large outdoor stage bathed in red light, with an audience in the foreground" loading="lazy" decoding="async"><span class="cap">Founder's Day: the carnival play</span></button>
+    <button type="button" class="ph c4 rv" data-full="img/life-batch-archive.jpg" data-cap="Our official batch photograph, kept in the school archives."><img src="img/life-batch-archive.jpg" alt="A formal black-and-white group photograph of the batch in blazers, seated and standing in rows with teachers in front of a white arched building" loading="lazy" decoding="async" style="object-position:50% 70%"><span class="cap">The batch photograph, for the archives</span></button>
+    <button type="button" class="ph rv" style="--d:.08s" data-full="img/life-house-march.jpg" data-cap="My house, Jamuna, marching for the marching trophy at the 89th Inter-House Athletic Meet."><img src="img/life-house-march.jpg" alt="Students of Jamuna House in blazers and white trousers marching behind red house banners on a sports field" loading="lazy" decoding="async" style="object-position:50% 45%"><span class="cap">Jamuna House on the march</span></button>
+    <button type="button" class="ph rv" data-full="img/photo-welham.jpg" data-cap="Welham Boys' School, Dehradun."><img src="img/photo-welham.jpg" alt="The red-brick main building of Welham Boys' School in Dehradun, framed by trees under a blue sky" loading="lazy" decoding="async"><span class="cap">Welham Boys' School, Dehradun</span></button>
+    <button type="button" class="ph rv" style="--d:.08s" data-full="img/life-field.jpg" data-cap="The main field."><img src="img/life-field.jpg" alt="A sepia photograph of a wide playing field with a long pavilion and trees beyond, a lone figure standing at its edge" loading="lazy" decoding="async"><span class="cap">The main field</span></button>
+    <button type="button" class="ph rv" style="--d:.16s" data-full="img/life-afternoon.jpg" data-cap="An afternoon off, under the trees."><img src="img/life-afternoon.jpg" alt="Students in school uniform lying on the grass in the shade of tall trees on campus" loading="lazy" decoding="async" style="object-position:50% 100%"><span class="cap">An afternoon under the trees</span></button>
+    <button type="button" class="ph rv" data-full="img/campus-gulmohar.jpg" data-cap="Gulmohar in bloom in a campus courtyard."><img src="img/campus-gulmohar.jpg" alt="A gulmohar tree with red flowers shading a courtyard with green benches, in front of a red-brick building" loading="lazy" decoding="async"></button>
+    <button type="button" class="ph rv" style="--d:.08s" data-full="img/campus-avenue.jpg" data-cap="A tree-lined avenue on campus."><img src="img/campus-avenue.jpg" alt="A paved avenue lined with tall trees, their trunks painted white, leading to a school building" loading="lazy" decoding="async"></button>
+    <button type="button" class="ph mw rv" style="--d:.16s" data-full="img/campus-ground.jpg" data-cap="The main building across the playing field."><img src="img/campus-ground.jpg" alt="A long red-brick school building across a grass playing field under a wide cloudy sky" loading="lazy" decoding="async"></button>
+    <button type="button" class="ph c6 rv" data-full="img/campus-arches.jpg" data-cap="The arches at night."><img src="img/campus-arches.jpg" alt="A black-and-white night photograph of a long building with a row of pointed arches" loading="lazy" decoding="async"></button>
   </div>
 </div></section>
 
@@ -679,12 +797,12 @@ footer{background:#081629;color:#9fb0c6;font-size:.9rem;padding:22px 0}
     <div class="rv">
       <div class="kick">Get in touch</div>
       <h2>Let's <em>talk</em></h2>
-      <p>Happy to talk about family business, housing or my research.</p>
+      <p>I welcome conversations about family enterprise, housing and urban growth, or any of the research on this page.</p>
       <div class="mailrow"><code id="mail">adarshraj3068@gmail.com</code><button type="button" class="btn" id="copyBtn">Copy email</button><a class="btn" href="https://www.linkedin.com/in/adarshraj3068" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
     <div class="langs rv" style="--d:.1s">
       <div class="kick">Languages</div>
-      <ul><li><b>English</b>: fluent</li><li><b>Hindi</b>: native</li><li><b>Bengali, Assamese</b>: understand and speak a little</li></ul>
+      <ul><li><b>English</b>: fluent</li><li><b>Hindi</b>: native</li><li><b>Bengali, Assamese</b>: conversational understanding</li></ul>
     </div>
   </div>
 </div></section>
@@ -711,24 +829,51 @@ footer{background:#081629;color:#9fb0c6;font-size:.9rem;padding:22px 0}
   /* Film reel: one strip of photos, repeated so the loop is seamless */
   const reelPics=[
     ['img/own-welmun-dais.jpg','Chairing SPECPOL (UNGA-4) as Vice Chair, WELMUN 2026.'],
+    ['img/life-house-march.jpg','My house, Jamuna, marching for the marching trophy at the 89th Inter-House Athletic Meet.'],
     ['img/own-roshni-first.jpg','My first session: helping a student assemble her solar lamp.'],
     ['yb-skating-2026.jpg',"Welham's skating team, 2026, with the trophy for winning the Uttarakhand state inline hockey championship."],
+    ['img/life-founders-play.jpg',"The carnival play staged for Founder's Day."],
+    ['img/own-welmun-podium.jpg','Addressing the conference from the podium, WELMUN 2026.'],
     ['img/own-nairobi-park.jpg','The exchange group at the main gate of Nairobi National Park.'],
-    ['img/own-qmun-award.jpg','Receiving the Best Delegate award in DISEC, QMUN 2026.'],
+    ['img/sport-basketball-team.jpg',"Welham's basketball team with its coach."],
+    ['img/own-qmun-award.jpg','Receiving the Best Delegate award in DISEC, SelaQui MUN 2026.'],
+    ['img/life-batch-2027.jpg',"The Class of 2027, Welham Boys' School."],
     ['img/own-skating-practice.jpg','Inline hockey practice at Welham.'],
     ['yb-politicia-board-2026.jpg',"Politicia's editorial board, 2026."],
+    ['img/spectrum-2026.jpg','The main stage at Spectrum 2026, Unison World School.'],
     ['img/own-brookhouse-office.jpg','Meeting the Head of Brookhouse School with the Welham delegation, Nairobi.'],
     ['img/own-swim.jpg','Inter-House Swimming Championship at Welham.'],
+    ['img/photo-premdham.jpg','Roshni Ki Udaan at Prem Dham: building solar torches with residents, February 2026.'],
+    ['img/sport-basketball-practice.jpg','Basketball practice.'],
     ['img/own-welmun-question.jpg',"Taking a delegate's question from the dais, WELMUN 2026."],
     ['img/own-aasraa.jpg',"At the Aasraa Trust Girls' Shelter Home, Dehradun."],
     ['yb-swimming-2026.jpg',"Welham's swimming team, 2026."],
-    ['img/own-qmun-delegation.jpg',"Welham's delegation with the Overall Best Delegation trophy, QMUN 2026."],
-    ['img/campus-gulmohar.jpg','Gulmohar in bloom in a campus courtyard.']
+    ['img/own-qmun-delegation.jpg',"Welham's delegation with the Overall Best Delegation trophy, SelaQui MUN 2026."],
+    ['img/photo-nairobi.jpg','The Welham delegation at Brookhouse School, Nairobi, 2025.'],
+    ['img/campus-gulmohar.jpg','Gulmohar in bloom in a campus courtyard.'],
+    ['img/campus-art.jpg','The Welham Art School wall.'],
+    ['img/campus-field.jpg','Sunset over the playing fields.'],
+    ['img/campus-dusk.jpg','Dusk over the campus rooftops.']
   ];
   const reel=d.getElementById('reel');
   const strip=reelPics.map(([s,c])=>{const b=d.createElement('button');b.type='button';b.className='ph';b.dataset.full=s;b.dataset.cap=c;const i=new Image();i.src=s;i.alt=c;i.loading='lazy';i.decoding='async';b.appendChild(i);return b;});
   strip.forEach(b=>reel.appendChild(b));
-  if(!reduce) strip.forEach(b=>{const c=b.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;reel.appendChild(c);});
+  strip.forEach(b=>{const c=b.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;reel.appendChild(c);});
+  /* The strip drifts slowly on its own, but the visitor can scroll, swipe, drag or use the arrows at any time */
+  const sc=d.getElementById('reelScroll');
+  let pausedUntil=0, lt=0, dragging=false, sx=0, sl=0, moved=false;
+  const hold=ms=>{pausedUntil=performance.now()+ms;};
+  const wrap=()=>{const half=reel.scrollWidth/2;if(sc.scrollLeft>=half)sc.scrollLeft-=half;else if(sc.scrollLeft<=0)sc.scrollLeft+=half;};
+  function drift(t){if(!reduce&&!dragging&&t>pausedUntil&&!d.hidden){sc.scrollLeft+=Math.min(3,(t-(lt||t))*0.035);wrap();}lt=t;requestAnimationFrame(drift);}
+  requestAnimationFrame(drift);
+  ['wheel','touchstart','keydown','focusin'].forEach(ev=>sc.addEventListener(ev,()=>hold(4000),{passive:true}));
+  sc.addEventListener('mouseenter',()=>hold(1e9));sc.addEventListener('mouseleave',()=>hold(1500));
+  sc.addEventListener('scroll',wrap,{passive:true});
+  sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;moved=false;sx=e.clientX;sl=sc.scrollLeft;sc.classList.add('drag');});
+  addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;sc.scrollLeft=sl-dx;});
+  addEventListener('pointerup',()=>{if(dragging){dragging=false;sc.classList.remove('drag');hold(3000);}});
+  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+  d.querySelectorAll('.reel-btn').forEach(b=>b.addEventListener('click',()=>{hold(5000);sc.scrollBy({left:(b.classList.contains('l')?-1:1)*sc.clientWidth*0.7,behavior:'smooth'});}));
 
   /* Lightbox */
   const lb=d.getElementById('lb'), im=d.getElementById('lbImg'), cap=d.getElementById('lbCap'), go=d.getElementById('lbGo');
@@ -748,7 +893,7 @@ footer{background:#081629;color:#9fb0c6;font-size:.9rem;padding:22px 0}
   sa.addEventListener('click',()=>{const o=gal.classList.toggle('open');sa.setAttribute('aria-expanded',o);sa.textContent=o?'Show fewer':'Show all 14 certificates';});
 
   /* Reveal on scroll, and count up the hero figures */
-  function count(el){const n=+el.dataset.count;if(reduce||!n){el.textContent=n;return;}let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};el.textContent='0';requestAnimationFrame(step);}
+  function count(el){const n=+el.dataset.count,suf=el.dataset.suf||'';if(reduce||!n){el.textContent=n+suf;return;}let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step);};el.textContent='0'+suf;requestAnimationFrame(step);}
   const els=d.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
